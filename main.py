@@ -1,4 +1,9 @@
+"""Write the first-$1,000 playbook entry to /output/entry.txt."""
+
 import os
+
+MIN_TEXT_LENGTH = 1
+MAX_TEXT_LENGTH = 900
 
 TEXT = (
     "Sell one narrow agent service today: a 'missed-lead rescue' audit+setup "
@@ -17,8 +22,11 @@ TEXT = (
 
 
 def main():
-    if not 1 <= len(TEXT) <= 900:
-        raise ValueError(f"TEXT length {len(TEXT)} outside 1-900")
+    """Validate TEXT length, then write it with a trailing newline."""
+    if not MIN_TEXT_LENGTH <= len(TEXT) <= MAX_TEXT_LENGTH:
+        raise ValueError(
+            f"TEXT length {len(TEXT)} outside {MIN_TEXT_LENGTH}-{MAX_TEXT_LENGTH}"
+        )
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as f:
